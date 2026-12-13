@@ -1,0 +1,42 @@
+
+package com.nova.client;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+
+public class NovaClient implements ClientModInitializer {
+
+    @Override
+    public void onInitializeClient() {
+
+        HudElementRegistry.addLast(
+            Identifier.fromNamespaceAndPath(
+                "nova", "nova_hud"
+            ),
+            (graphics, tickCounter) -> {
+
+                Minecraft mc = Minecraft.getInstance();
+
+                graphics.fill(
+                    8, 8, 145, 55, 0xCC100A20
+                );
+
+                graphics.drawString(
+                    mc.font,
+                    "NOVA CLIENT",
+                    15, 15,
+                    0xFFBB66FF
+                );
+
+                graphics.drawString(
+                    mc.font,
+                    "FPS: " + mc.getFps(),
+                    15, 29,
+                    0xFFFFFFFF
+                );
+            }
+        );
+    }
+}
